@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كايتوت | Kaytot — Brand Presentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#FF6B00;
+    --orange-dark:#E85D00;
+    --yellow:#FFC800;
+    --cream:#FFF6EA;
+    --ink:#17130E;
+    --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overflow:hidden}
+  body{
+    font-family:'Cairo',sans-serif;
+    background:var(--ink);
+    color:var(--ink);
+  }
+
+  /* ====== Deck ====== */
+  .deck{position:fixed;inset:0}
+  .slide{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:clamp(20px,4vw,60px);
+    background:var(--cream);
+    opacity:0;visibility:hidden;transform:scale(1.04);
+    transition:opacity .55s ease,transform .55s ease,visibility .55s;
+    overflow:hidden;
+  }
+  .slide.active{opacity:1;visibility:visible;transform:scale(1);z-index:2}
+  .slide.prev{transform:scale(.96)}
+
+  /* playful background blobs */
+  .blob{position:absolute;border-radius:50%;filter:blur(0);opacity:.5;pointer-events:none}
+  .blob.y{background:radial-gradient(circle at 30% 30%,#FFD954,#FFC800)}
+  .blob.o{background:radial-gradient(circle at 30% 30%,#FF8A3D,#FF6B00)}
+  .halftone{
+    position:absolute;width:280px;height:280px;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(var(--orange) 2.2px,transparent 2.6px);
+    background-size:16px 16px;border-radius:50%;
+    -webkit-mask-image:radial-gradient(circle,#000 30%,transparent 70%);
+            mask-image:radial-gradient(circle,#000 30%,transparent 70%);
+  }
+
+  /* ====== Typography ====== */
+  .kicker{
+    display:inline-block;background:var(--ink);color:var(--yellow);
+    font-weight:800;font-size:clamp(13px,1.4vw,18px);
+    padding:6px 18px;border-radius:999px;letter-spacing:.5px;
+    transform:rotate(-1.5deg);margin-bottom:18px;
+    box-shadow:4px 4px 0 var(--orange);
+  }
+  h1.title{
+    font-weight:900;font-size:clamp(34px,6vw,84px);line-height:1.15;text-align:center;
+  }
+  h2.title{
+    font-weight:900;font-size:clamp(28px,4.4vw,60px);line-height:1.2;text-align:center;margin-bottom:8px;
+  }
+  .hl-y{background:linear-gradient(transparent 55%,var(--yellow) 55%,var(--yellow) 92%,transparent 92%);padding:0 .12em}
+  .hl-o{color:var(--orange)}
+  .sub{
+    text-align:center;font-weight:600;color:#5a5148;
+    font-size:clamp(15px,1.7vw,22px);max-width:760px;margin:10px auto 0;
+  }
+
+  /* ====== Cover ====== */
+  .slide.cover{padding:0;background:var(--ink)}
+  .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cover .veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,10,5,.82) 0%,rgba(15,10,5,.15) 45%,transparent 70%)}
+  .cover .meta{
+    position:absolute;bottom:clamp(24px,5vh,56px);right:clamp(24px,5vw,64px);left:clamp(24px,5vw,64px);
+    display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  }
+  .cover .brand-tag{
+    background:var(--yellow);color:var(--ink);font-weight:900;
+    font-size:clamp(18px,2.4vw,30px);padding:10px 26px;border-radius:16px;
+    transform:rotate(-2deg);box-shadow:6px 6px 0 var(--orange);
+  }
+  .cover .deck-name{color:#fff;font-weight:800;font-size:clamp(15px,1.8vw,24px)}
+  .cover .deck-name small{display:block;font-weight:600;color:#ffd98a;font-size:.72em;margin-top:4px}
+
+  /* ====== About ====== */
+  .about-wrap{display:flex;align-items:center;gap:clamp(24px,4vw,64px);max-width:1200px;width:100%}
+  .about-wrap .txt{flex:1.1;min-width:0}
+  .about-wrap .txt h2{text-align:right}
+  .about-wrap .txt .sub{text-align:right;margin:10px 0 0}
+  .about-img{
+    flex:1;min-width:0;position:relative;
+  }
+  .about-img img{
+    width:100%;border-radius:24px;display:block;
+    border:5px solid var(--ink);box-shadow:12px 12px 0 var(--yellow);
+    transform:rotate(1.5deg);
+  }
+  .feat-list{margin-top:26px;display:flex;flex-direction:column;gap:14px}
+  .feat{
+    display:flex;align-items:center;gap:14px;background:#fff;border:2.5px solid var(--ink);
+    border-radius:16px;padding:12px 18px;font-weight:800;font-size:clamp(14px,1.5vw,19px);
+    box-shadow:5px 5px 0 rgba(23,19,14,.12);
+  }
+  .feat .ic{
+    flex:0 0 auto;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    font-size:22px;background:var(--yellow);border:2.5px solid var(--ink);
+  }
+  .feat:nth-child(2) .ic{background:var(--orange);color:#fff}
+  .feat:nth-child(3) .ic{background:#fff}
+
+  /* ====== Offers ====== */
+  .offers{display:flex;gap:clamp(16px,2.5vw,32px);margin-top:38px;flex-wrap:wrap;justify-content:center}
+  .offer{
+    background:#fff;border:3px solid var(--ink);border-radius:24px;
+    padding:clamp(20px,2.6vw,36px) clamp(22px,3vw,44px);text-align:center;position:relative;
+    box-shadow:8px 8px 0 var(--ink);min-width:230px;flex:0 1 280px;
+    transition:transform .25s ease;
+  }
+  .offer:hover{transform:translateY(-8px) rotate(-1deg)}
+  .offer.hot{background:var(--ink);color:#fff}
+  .offer.hot .free{background:var(--orange)}
+  .offer .buy{font-weight:800;font-size:clamp(18px,2vw,26px)}
+  .offer .num{font-weight:900;font-size:clamp(56px,7vw,96px);line-height:1;color:var(--orange)}
+  .offer.hot .num{color:var(--yellow)}
+  .offer .free{
+    display:inline-block;margin-top:12px;background:var(--yellow);color:var(--ink);
+    font-weight:900;font-size:clamp(16px,1.8vw,24px);padding:6px 20px;border-radius:999px;
+    transform:rotate(-2deg);
+  }
+  .offer .note{margin-top:10px;font-weight:600;font-size:14px;color:#7a7167}
+  .offer.hot .note{color:#cfc4b4}
+  .ribbon{
+    position:absolute;top:-16px;right:20px;background:var(--orange);color:#fff;
+    font-weight:800;font-size:13px;padding:4px 14px;border-radius:999px;transform:rotate(3deg);
+    border:2.5px solid var(--ink);
+  }
+
+  /* ====== Category grid ====== */
+  .grid13{
+    margin-top:30px;display:grid;gap:clamp(10px,1.4vw,20px);
+    grid-template-columns:repeat(5,1fr);width:min(1200px,100%);
+  }
+  .grid13 .card{
+    position:relative;border-radius:18px;overflow:hidden;border:3px solid var(--ink);
+    background:#fff;box-shadow:5px 5px 0 rgba(23,19,14,.15);
+    transition:transform .25s ease;aspect-ratio:1;
+  }
+  .grid13 .card:hover{transform:translateY(-6px) rotate(-1.2deg)}
+  .grid13 .card img{width:100%;height:100%;object-fit:cover;display:block}
+  .grid13 .card span{
+    position:absolute;bottom:0;right:0;left:0;
+    background:linear-gradient(to top,rgba(15,10,5,.85),transparent);
+    color:#fff;font-weight:800;font-size:clamp(11px,1.05vw,15px);
+    padding:22px 10px 8px;text-align:center;
+  }
+  .grid13 .card:nth-child(13){grid-column:3}
+
+  /* ====== Banner slides ====== */
+  .banners{display:flex;flex-direction:column;gap:clamp(14px,2vh,24px);width:min(1150px,100%);margin-top:26px}
+  .banners.three{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch}
+  .bwrap{
+    border-radius:20px;overflow:hidden;border:3px solid var(--ink);
+    box-shadow:8px 8px 0 rgba(23,19,14,.18);background:#fff;
+    transition:transform .25s ease;
+  }
+  .bwrap:hover{transform:scale(1.02) rotate(-.4deg)}
+  .bwrap img{width:100%;height:100%;object-fit:cover;display:block}
+  .banners.three .bwrap img{height:100%;object-fit:cover}
+
+  /* ====== Prices ====== */
+  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);margin-top:34px;width:min(1050px,100%)}
+  .price{
+    background:#fff;border:3px solid var(--ink);border-radius:20px;padding:22px 18px;text-align:center;
+    box-shadow:6px 6px 0 rgba(23,19,14,.14);
+  }
+  .price .em{font-size:34px}
+  .price h3{font-weight:900;font-size:clamp(16px,1.7vw,22px);margin:6px 0 4px}
+  .price .val{font-weight:900;color:var(--orange);font-size:clamp(20px,2.2vw,30px)}
+  .price small{display:block;font-weight:600;color:#7a7167;margin-top:4px;font-size:13px}
+
+  /* ====== Info (shipping/payment) ====== */
+  .info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2.4vw,30px);margin-top:36px;width:min(1000px,100%)}
+  .info{
+    background:#fff;border:3px solid var(--ink);border-radius:22px;padding:clamp(18px,2.4vw,30px);
+    display:flex;gap:16px;align-items:flex-start;box-shadow:6px 6px 0 rgba(23,19,14,.14);
+  }
+  .info .ic{
+    flex:0 0 auto;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;
+    font-size:28px;background:var(--yellow);border:3px solid var(--ink);
+  }
+  .info:nth-child(2) .ic{background:var(--orange)}
+  .info:nth-child(3) .ic{background:#FFE9D2}
+  .info:nth-child(4) .ic{background:#D9F3E3}
+  .info h3{font-weight:900;font-size:clamp(17px,1.9vw,24px)}
+  .info p{font-weight:600;color:#5a5148;font-size:clamp(13px,1.4vw,17px);margin-top:4px}
+
+  /* ====== Closing ====== */
+  .slide.closing{background:var(--ink);color:#fff}
+  .closing-wrap{display:flex;align-items:center;gap:clamp(24px,4vw,70px);max-width:1150px;width:100%}
+  .closing-wrap .txt{flex:1.2}
+  .closing h2{font-size:clamp(32px,5vw,72px);font-weight:900;line-height:1.2;text-align:right}
+  .closing .sub{color:#cfc4b4;text-align:right;margin:14px 0 0}
+  .closing .cta{
+    display:inline-block;margin-top:30px;background:var(--yellow);color:var(--ink);
+    font-weight:900;font-size:clamp(17px,2vw,26px);padding:14px 38px;border-radius:999px;
+    border:3px solid var(--yellow);box-shadow:6px 6px 0 var(--orange);
+    transform:rotate(-1.5deg);text-decoration:none;transition:transform .2s;
+  }
+  .closing .cta:hover{transform:rotate(0) scale(1.05)}
+  .closing .mimg{flex:.8;display:flex;justify-content:center}
+  .closing .mimg img{
+    width:min(320px,100%);border-radius:24px;border:5px solid var(--yellow);
+    box-shadow:14px 14px 0 var(--orange);transform:rotate(2deg);
+  }
+
+  /* ====== Chrome (nav) ====== */
+  .progress{position:fixed;top:0;right:0;left:0;height:5px;background:rgba(255,255,255,.15);z-index:50}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yellow),var(--orange));transition:width .4s ease}
+  .nav{
+    position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:50;
+    display:flex;align-items:center;gap:14px;
+    background:rgba(23,19,14,.85);backdrop-filter:blur(8px);
+    padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.12);
+  }
+  .nav button{
+    width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;
+    background:var(--yellow);color:var(--ink);font-size:19px;font-weight:900;
+    display:grid;place-items:center;transition:transform .15s,background .15s;font-family:inherit;
+  }
+  .nav button:hover{background:var(--orange);color:#fff;transform:scale(1.1)}
+  .nav .count{color:#fff;font-weight:800;font-size:14px;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+  .dots{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:9px}
+  .dots i{
+    width:10px;height:10px;border-radius:50%;background:rgba(23,19,14,.25);cursor:pointer;transition:all .25s;
+  }
+  .slide.dark ~ .dots i{background:rgba(255,255,255,.3)}
+  .dots i.on{background:var(--orange);transform:scale(1.35)}
+  .hint{
+    position:fixed;bottom:26px;right:24px;z-index:40;color:rgba(23,19,14,.45);
+    font-weight:700;font-size:12.5px;
+  }
+  @media (max-width:900px){
+    .grid13{grid-template-columns:repeat(4,1fr)}
+    .grid13 .card:nth-child(13){grid-column:auto}
+    .about-wrap,.closing-wrap{flex-direction:column;text-align:center}
+    .about-wrap .txt h2,.about-wrap .txt .sub,.closing h2,.closing .sub{text-align:center}
+    .prices{grid-template-columns:repeat(2,1fr)}
+    .info-grid{grid-template-columns:1fr}
+    .banners.three{grid-template-columns:1fr}
+    .dots{display:none}
+    .hint{display:none}
+  }
+  @media (max-width:600px){
+    .grid13{grid-template-columns:repeat(3,1fr)}
+    .prices{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress"><i id="bar"></i></div>
+
+<div class="deck" id="deck">
+
+  <!-- 1 · Cover -->
+  <section class="slide cover dark">
+    <img src="banners/Heroes/01-Main-Hero-Desktop-1772x887.png" alt="كايتوت — منتجات كايتوت">
+    <div class="veil"></div>
+    <div class="meta">
+      <div class="deck-name">عرض تعريفي بالبراند<small>المنتجات · العروض · التصنيفات · الشحن والدفع</small></div>
+      <div class="brand-tag">Kaytot كايتوت</div>
+    </div>
+  </section>
+
+  <!-- 2 · About -->
+  <section class="slide">
+    <div class="blob y" style="width:340px;height:340px;top:-90px;left:-90px"></div>
+    <div class="halftone" style="bottom:-60px;left:-60px"></div>
+    <div class="about-wrap">
+      <div class="txt">
+        <span class="kicker">إحنا مين؟</span>
+        <h2 class="title">كايتوت… <span class="hl-y">بهجة ليومك</span></h2>
+        <p class="sub">براند مصري بيصمّم ويطبع ستيكرز ومجات وهدايا مخصصة باسمك — كل أوردر بيتعمل مخصوص عشانك.</p>
+        <div class="feat-list">
+          <div class="feat"><span class="ic">💧</span> ستيكرز بلاستيك ضد المية بـ 3 مقاسات</div>
+          <div class="feat"><span class="ic">🎁</span> هدايا مخصصة باسمك أو صورتك، مغلفة وجاهزة</div>
+          <div class="feat"><span class="ic">🇪🇬</span> تصميم وطباعة بحب في مصر، وتوصيل لكل المحافظات</div>
+        </div>
+      </div>
+      <div class="about-img">
+        <img src="banners/Heroes/02-Extra-Hero-Desktop-1772x887.png" alt="منتجات كايتوت">
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Offers -->
+  <section class="slide">
+    <div class="blob o" style="width:260px;height:260px;bottom:-70px;right:-70px"></div>
+    <span class="kicker">عرض الستيكرز</span>
+    <h2 class="title">كل ما تشتري أكتر… <span class="hl-o">تاخد أكتر</span> 🎁</h2>
+    <p class="sub">امزج أي تصميمات وأي مقاسات — الستيكرز المجانية بتتحسب أوتوماتيك عند الدفع.</p>
+    <div class="offers">
+      <div class="offer">
+        <div class="buy">اشتري</div>
+        <div class="num">10</div>
+        <div class="free">+ 3 هدية</div>
+        <div class="note">اختار 13 ستيكر</div>
+      </div>
+      <div class="offer hot">
+        <span class="ribbon">الأكثر طلبًا ⭐</span>
+        <div class="buy">اشتري</div>
+        <div class="num">15</div>
+        <div class="free">+ 5 هدية</div>
+        <div class="note">اختار 20 ستيكر</div>
+      </div>
+      <div class="offer">
+        <div class="buy">اشتري</div>
+        <div class="num">20</div>
+        <div class="free">+ 10 هدية</div>
+        <div class="note">اختار 30 ستيكر</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Categories -->
+  <section class="slide">
+    <div class="halftone" style="top:-70px;right:-70px"></div>
+    <span class="kicker">تسوّق حسب القسم</span>
+    <h2 class="title">13 قسم… <span class="hl-y">ليك فيهم حاجة أكيد</span></h2>
+    <div class="grid13" id="grid13"></div>
+  </section>
+
+  <!-- 5 · Sub banners 1 -->
+  <section class="slide">
+    <span class="kicker">من المتجر</span>
+    <h2 class="title">استيكرز وستيكر شيتس</h2>
+    <div class="banners">
+      <div class="bwrap"><img src="banners/Sub_Banners/01-Stickers-1108x428.png" alt="استيكرز كايتوت"></div>
+      <div class="bwrap"><img src="banners/Sub_Banners/02-Sticker-Sheets-1108x428.png" alt="ستيكر شيتس"></div>
+    </div>
+  </section>
+
+  <!-- 6 · Sub banners 2 -->
+  <section class="slide">
+    <span class="kicker">من المتجر</span>
+    <h2 class="title">مجات وأيس كوفي مجات</h2>
+    <div class="banners">
+      <div class="bwrap"><img src="banners/Sub_Banners/04-Mugs-1108x428.png" alt="مجات"></div>
+      <div class="bwrap"><img src="banners/Sub_Banners/03-Ice-Coffee-Mugs-1108x428.png" alt="أيس كوفي مجات"></div>
+    </div>
+  </section>
+
+  <!-- 7 · Sub banners 3 -->
+  <section class="slide">
+    <span class="kicker">من المتجر</span>
+    <h2 class="title">ميداليات وشنط توت</h2>
+    <div class="banners">
+      <div class="bwrap"><img src="banners/Sub_Banners/05-Keychains-1108x428.png" alt="ميداليات"></div>
+      <div class="bwrap"><img src="banners/Sub_Banners/06-Tote-Bags-1108x428.png" alt="شنط توت"></div>
+    </div>
+  </section>
+
+  <!-- 8 · Sub banners 4 -->
+  <section class="slide">
+    <span class="kicker">من المتجر</span>
+    <h2 class="title">نوت بوك وبوك ماركس</h2>
+    <div class="banners">
+      <div class="bwrap"><img src="banners/Sub_Banners/07-Notebooks-1108x428.png" alt="نوت بوك"></div>
+      <div class="bwrap"><img src="banners/Sub_Banners/08-Bookmarks-1108x428.png" alt="بوك ماركس"></div>
+    </div>
+  </section>
+
+  <!-- 9 · Sub banners 5 -->
+  <section class="slide">
+    <span class="kicker">من المتجر</span>
+    <h2 class="title">ماوس باد · خداديات عربية · بينز</h2>
+    <div class="banners three">
+      <div class="bwrap"><img src="banners/Sub_Banners/09-Mouse-Pads-1108x428.png" alt="ماوس باد"></div>
+      <div class="bwrap"><img src="banners/Sub_Banners/10-Car-Cushions-1108x428.png" alt="خداديات عربية"></div>
+      <div class="bwrap"><img src="banners/Sub_Banners/11-Pins-1108x428.png" alt="بينز"></div>
+    </div>
+  </section>
+
+  <!-- 10 · Sub banners 6 -->
+  <section class="slide">
+    <span class="kicker">من المتجر</span>
+    <h2 class="title">باكدجات وكاستم كورنر</h2>
+    <div class="banners">
+      <div class="bwrap"><img src="banners/Sub_Banners/12-Bundles-1108x428.png" alt="باكدجات"></div>
+      <div class="bwrap"><img src="banners/Sub_Banners/13-Custom-Corner-1108x428.png" alt="كاستم كورنر"></div>
+    </div>
+  </section>
+
+  <!-- 11 · Prices -->
+  <section class="slide">
+    <div class="blob y" style="width:300px;height:300px;bottom:-90px;left:-90px"></div>
+    <span class="kicker">الأسعار</span>
+    <h2 class="title">أسعار تبدأ من… <span class="hl-o">19 جنيه</span> بس!</h2>
+    <div class="prices">
+      <div class="price"><div class="em">✨</div><h3>ستيكرز</h3><div class="val">من 19 ج.م</div><small>3 مقاسات: 5 · 8 · 12 سم</small></div>
+      <div class="price"><div class="em">📄</div><h3>ستيكر شيتس</h3><div class="val">من 70 ج.م</div><small>بلاستيك أو فينيل</small></div>
+      <div class="price"><div class="em">☕</div><h3>مجات</h3><div class="val">من 230 ج.م</div><small>تصميمات كوميكس وكرتون</small></div>
+      <div class="price"><div class="em">🥤</div><h3>أيس كوفي مجات</h3><div class="val">من 475 ج.م</div><small>ستانلي بـ 5 ألوان</small></div>
+      <div class="price"><div class="em">🎁</div><h3>جيفت بوكس</h3><div class="val">من 100 ج.م</div><small>جهّز هديتك بنفسك</small></div>
+      <div class="price"><div class="em">💑</div><h3>مجات كابلز</h3><div class="val">من 525 ج.م</div><small>تصميمات متكاملة للاتنين</small></div>
+    </div>
+  </section>
+
+  <!-- 12 · Shipping & payment -->
+  <section class="slide">
+    <div class="halftone" style="top:-60px;left:-60px"></div>
+    <span class="kicker">الشحن والدفع</span>
+    <h2 class="title">اطلب وأنت مرتاح… <span class="hl-y">والباقي علينا</span></h2>
+    <div class="info-grid">
+      <div class="info"><span class="ic">⏱️</span><div><h3>تجهيز 5–7 أيام</h3><p>كل أوردر بيتطبع مخصوص ليك بعناية.</p></div></div>
+      <div class="info"><span class="ic">🚚</span><div><h3>توصيل لكل المحافظات</h3><p>بنوصل لأي مكان في مصر.</p></div></div>
+      <div class="info"><span class="ic">💵</span><div><h3>الدفع كاش عند الاستلام</h3><p>أو فودافون كاش وانستاباي — زي ما يريحك.</p></div></div>
+      <div class="info"><span class="ic">💬</span><div><h3>دعم واتساب سريع</h3><p>عندك سؤال؟ بنرد بسرعة على واتساب.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 13 · Closing -->
+  <section class="slide closing dark">
+    <div class="closing-wrap">
+      <div class="txt">
+        <span class="kicker" style="background:var(--yellow);color:var(--ink);box-shadow:4px 4px 0 var(--orange)">كايتوت · Kaytot</span>
+        <h2>منتجات كايتوت…<br>هتضيف <span style="color:var(--yellow)">بهجة ليومك</span> ✨</h2>
+        <p class="sub">هدايا · مجات · نوت بوك وتفاصيل كتير — مصنوعة ليك أنت.</p>
+        <a class="cta" href="https://nlvj9yueiadodl3b-92278161704.shopifypreview.com/" target="_blank" rel="noopener">تسوّق دلوقتي 🛍️</a>
+      </div>
+      <div class="mimg">
+        <img src="banners/Heroes/01-Main-Hero-Mobile-1080x1350.png" alt="كايتوت">
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="dots" id="dots"></div>
+
+<nav class="nav">
+  <button id="prev" aria-label="السابق">‹</button>
+  <span class="count" id="count">1 / 13</span>
+  <button id="next" aria-label="التالي">›</button>
+</nav>
+
+<div class="hint">استخدم الأسهم ← → أو اسحب للتنقل</div>
+
+<script>
+  /* Build category grid from local banner files */
+  const cats = [
+    ["01-Stickers-1000x1000.png","ستيكرز"],
+    ["02-Sticker-Sheets-1000x1000.png","ستيكر شيتس"],
+    ["03-Ice-Coffee-Mugs-1000x1000.png","أيس كوفي مجات"],
+    ["04-Mugs-1000x1000.png","مجات"],
+    ["05-Keychains-1000x1000.png","ميداليات"],
+    ["06-Tote-Bags-1000x1000.png","شنط توت"],
+    ["07-Notebooks-1000x1000.png","نوت بوك"],
+    ["08-Bookmarks-1000x1000.png","بوك ماركس"],
+    ["09-Mouse-Pads-1000x1000.png","ماوس باد"],
+    ["10-Car-Cushions-1000x1000.png","خداديات عربية"],
+    ["11-Pins-1000x1000.png","بينز"],
+    ["12-Bundles-1000x1000.png","باكدجات"],
+    ["13-Custom-Corner-1000x1000.png","كاستم كورنر"],
+  ];
+  document.getElementById('grid13').innerHTML = cats.map(([f,n]) =>
+    `<div class="card"><img loading="lazy" src="banners/Category_Cards/${f}" alt="${n}"><span>${n}</span></div>`
+  ).join('');
+
+  /* Deck navigation */
+  const slides = [...document.querySelectorAll('.slide')];
+  const dotsBox = document.getElementById('dots');
+  const bar = document.getElementById('bar');
+  const count = document.getElementById('count');
+  let i = 0;
+
+  slides.forEach((_, k) => {
+    const d = document.createElement('i');
+    d.addEventListener('click', () => go(k));
+    dotsBox.appendChild(d);
+  });
+  const dots = [...dotsBox.children];
+
+  function go(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => {
+      s.classList.toggle('active', k === i);
+      s.classList.toggle('prev', k < i);
+    });
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    const dark = slides[i].classList.contains('dark');
+    document.querySelector('.hint').style.color = dark ? 'rgba(255,255,255,.45)' : 'rgba(23,19,14,.45)';
+  }
+
+  /* RTL: left arrow = next */
+  document.getElementById('next').addEventListener('click', () => go(i + 1));
+  document.getElementById('prev').addEventListener('click', () => go(i - 1));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'PageDown') go(i + 1);
+    if (e.key === 'ArrowRight' || e.key === 'PageUp') go(i - 1);
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(slides.length - 1);
+  });
+
+  /* Touch swipe */
+  let tx = null;
+  document.addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive:true});
+  document.addEventListener('touchend', e => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 50) go(dx > 0 ? i + 1 : i - 1); /* RTL swipe */
+    tx = null;
+  }, {passive:true});
+
+  go(0);
+</script>
+</body>
+</html>
